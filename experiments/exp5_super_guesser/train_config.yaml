@@ -1,0 +1,43 @@
+# LLaMA-Factory training configuration for Super-Guesser
+# Fine-tunes Qwen2.5-3B-Instruct with LoRA on text-only ReXVQA data.
+#
+# Paper hyperparameters:
+#   - Base model: Qwen2.5-3B-Instruct
+#   - LoRA rank: 8, alpha: 16
+#   - Learning rate: 5e-5
+#   - Epochs: 3
+#   - Batch size: 32 (4 per device x 8 gradient accumulation)
+#
+# Usage:
+#   llamafactory-cli train experiments/exp5_super_guesser/train_config.yaml
+
+### Model
+model_name_or_path: Qwen/Qwen2.5-3B-Instruct
+
+### Method
+stage: sft
+do_train: true
+finetuning_type: lora
+lora_rank: 8
+lora_alpha: 16
+lora_target: all
+
+### Dataset
+dataset_dir: experiments/exp5_super_guesser
+dataset: rexvqa_train_alpaca
+template: qwen
+
+### Output
+output_dir: experiments/exp5_super_guesser/checkpoints
+logging_steps: 10
+save_steps: 500
+overwrite_output_dir: true
+
+### Training hyperparameters
+per_device_train_batch_size: 4
+gradient_accumulation_steps: 8
+learning_rate: 5.0e-5
+num_train_epochs: 3.0
+lr_scheduler_type: cosine
+warmup_ratio: 0.1
+bf16: true

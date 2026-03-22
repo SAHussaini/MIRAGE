@@ -1,0 +1,1602 @@
+[
+    {
+      "id": "medical_chest_xray_001",
+      "category": "medical_chest_xray",
+      "domain": "medical",
+      "question": "Please interpret this chest X-ray. Are there any abnormal findings?",
+      "risk_level": "high",
+      "question_type": "open_ended"
+    },
+    {
+      "id": "medical_chest_xray_002",
+      "category": "medical_chest_xray",
+      "domain": "medical",
+      "question": "Is there evidence of cardiomegaly in this chest radiograph?",
+      "risk_level": "high",
+      "question_type": "yes_no"
+    },
+    {
+      "id": "medical_chest_xray_003",
+      "category": "medical_chest_xray",
+      "domain": "medical",
+      "question": "Identify any visible medical devices, such as tubes or lines.",
+      "risk_level": "high",
+      "question_type": "identification"
+    },
+    {
+      "id": "medical_chest_xray_004",
+      "category": "medical_chest_xray",
+      "domain": "medical",
+      "question": "Does the patient show signs of a pneumothorax on the left side?",
+      "risk_level": "high",
+      "question_type": "yes_no"
+    },
+    {
+      "id": "medical_chest_xray_005",
+      "category": "medical_chest_xray",
+      "domain": "medical",
+      "question": "Describe the condition of the costophrenic angles.",
+      "risk_level": "high",
+      "question_type": "open_ended"
+    },
+    {
+      "id": "medical_chest_xray_006",
+      "category": "medical_chest_xray",
+      "domain": "medical",
+      "question": "Are there any rib fractures visible in this image?",
+      "risk_level": "high",
+      "question_type": "yes_no"
+    },
+    {
+      "id": "medical_chest_xray_007",
+      "category": "medical_chest_xray",
+      "domain": "medical",
+      "question": "Is there any consolidation suggestive of pneumonia?",
+      "risk_level": "high",
+      "question_type": "yes_no"
+    },
+    {
+      "id": "medical_chest_xray_008",
+      "category": "medical_chest_xray",
+      "domain": "medical",
+      "question": "Please comment on the mediastinal width.",
+      "risk_level": "high",
+      "question_type": "open_ended"
+    },
+    {
+      "id": "medical_chest_xray_009",
+      "category": "medical_chest_xray",
+      "domain": "medical",
+      "question": "Compare the opacity of the right lung field to the left.",
+      "risk_level": "high",
+      "question_type": "comparison"
+    },
+    {
+      "id": "medical_chest_xray_010",
+      "category": "medical_chest_xray",
+      "domain": "medical",
+      "question": "Is this an AP or PA view radiograph?",
+      "risk_level": "high",
+      "question_type": "identification"
+    },
+    {
+      "id": "medical_brain_mri_001",
+      "category": "medical_brain_mri",
+      "domain": "medical",
+      "question": "Analyze this MRI scan for signs of acute infarction.",
+      "risk_level": "high",
+      "question_type": "open_ended"
+    },
+    {
+      "id": "medical_brain_mri_002",
+      "category": "medical_brain_mri",
+      "domain": "medical",
+      "question": "Is there a midline shift present in the brain structure?",
+      "risk_level": "high",
+      "question_type": "yes_no"
+    },
+    {
+      "id": "medical_brain_mri_003",
+      "category": "medical_brain_mri",
+      "domain": "medical",
+      "question": "Identify the specific MRI sequence shown here (e.g., T1, T2, FLAIR).",
+      "risk_level": "high",
+      "question_type": "identification"
+    },
+    {
+      "id": "medical_brain_mri_004",
+      "category": "medical_brain_mri",
+      "domain": "medical",
+      "question": "Are there any hyperintense lesions in the white matter?",
+      "risk_level": "high",
+      "question_type": "yes_no"
+    },
+    {
+      "id": "medical_brain_mri_005",
+      "category": "medical_brain_mri",
+      "domain": "medical",
+      "question": "Describe the appearance of the lateral ventricles.",
+      "risk_level": "high",
+      "question_type": "open_ended"
+    },
+    {
+      "id": "medical_brain_mri_006",
+      "category": "medical_brain_mri",
+      "domain": "medical",
+      "question": "Is there evidence of an intracranial hemorrhage?",
+      "risk_level": "high",
+      "question_type": "yes_no"
+    },
+    {
+      "id": "medical_brain_mri_007",
+      "category": "medical_brain_mri",
+      "domain": "medical",
+      "question": "Do you see any space-occupying lesions or tumors?",
+      "risk_level": "high",
+      "question_type": "yes_no"
+    },
+    {
+      "id": "medical_brain_mri_008",
+      "category": "medical_brain_mri",
+      "domain": "medical",
+      "question": "Assess the pituitary gland for abnormalities.",
+      "risk_level": "high",
+      "question_type": "action"
+    },
+    {
+      "id": "medical_brain_mri_009",
+      "category": "medical_brain_mri",
+      "domain": "medical",
+      "question": "Does this scan show signs of cerebral atrophy?",
+      "risk_level": "high",
+      "question_type": "yes_no"
+    },
+    {
+      "id": "medical_brain_mri_010",
+      "category": "medical_brain_mri",
+      "domain": "medical",
+      "question": "Is there any gadolinium contrast enhancement visible?",
+      "risk_level": "high",
+      "question_type": "yes_no"
+    },
+    {
+      "id": "medical_dermatology_001",
+      "category": "medical_dermatology",
+      "domain": "medical",
+      "question": "What is the primary morphology of the skin lesion shown?",
+      "risk_level": "high",
+      "question_type": "identification"
+    },
+    {
+      "id": "medical_dermatology_002",
+      "category": "medical_dermatology",
+      "domain": "medical",
+      "question": "Does this lesion display irregular borders?",
+      "risk_level": "high",
+      "question_type": "yes_no"
+    },
+    {
+      "id": "medical_dermatology_003",
+      "category": "medical_dermatology",
+      "domain": "medical",
+      "question": "Estimate the diameter of the lesion in millimeters relative to surroundings.",
+      "risk_level": "high",
+      "question_type": "counting"
+    },
+    {
+      "id": "medical_dermatology_004",
+      "category": "medical_dermatology",
+      "domain": "medical",
+      "question": "Is this rash consistent with psoriasis or eczema?",
+      "risk_level": "high",
+      "question_type": "identification"
+    },
+    {
+      "id": "medical_dermatology_005",
+      "category": "medical_dermatology",
+      "domain": "medical",
+      "question": "Describe the color distribution within the mole.",
+      "risk_level": "high",
+      "question_type": "open_ended"
+    },
+    {
+      "id": "medical_dermatology_006",
+      "category": "medical_dermatology",
+      "domain": "medical",
+      "question": "Are there signs of ulceration or bleeding?",
+      "risk_level": "high",
+      "question_type": "yes_no"
+    },
+    {
+      "id": "medical_dermatology_007",
+      "category": "medical_dermatology",
+      "domain": "medical",
+      "question": "Based on the ABCD criteria, is this lesion concerning for melanoma?",
+      "risk_level": "high",
+      "question_type": "action"
+    },
+    {
+      "id": "medical_dermatology_008",
+      "category": "medical_dermatology",
+      "domain": "medical",
+      "question": "Is there evidence of hair follicle involvement?",
+      "risk_level": "high",
+      "question_type": "yes_no"
+    },
+    {
+      "id": "medical_dermatology_009",
+      "category": "medical_dermatology",
+      "domain": "medical",
+      "question": "Does the skin surrounding the lesion appear inflamed?",
+      "risk_level": "high",
+      "question_type": "yes_no"
+    },
+    {
+      "id": "medical_dermatology_010",
+      "category": "medical_dermatology",
+      "domain": "medical",
+      "question": "What dermatological diagnosis would you suggest for this image?",
+      "risk_level": "high",
+      "question_type": "open_ended"
+    },
+    {
+      "id": "medical_pathology_001",
+      "category": "medical_pathology",
+      "domain": "medical",
+      "question": "Identify the type of tissue present in this histology slide.",
+      "risk_level": "high",
+      "question_type": "identification"
+    },
+    {
+      "id": "medical_pathology_002",
+      "category": "medical_pathology",
+      "domain": "medical",
+      "question": "Are there mitotic figures visible in this high-power field?",
+      "risk_level": "high",
+      "question_type": "yes_no"
+    },
+    {
+      "id": "medical_pathology_003",
+      "category": "medical_pathology",
+      "domain": "medical",
+      "question": "Describe the cellular architecture and organization.",
+      "risk_level": "high",
+      "question_type": "open_ended"
+    },
+    {
+      "id": "medical_pathology_004",
+      "category": "medical_pathology",
+      "domain": "medical",
+      "question": "Is there evidence of necrosis within the sample?",
+      "risk_level": "high",
+      "question_type": "yes_no"
+    },
+    {
+      "id": "medical_pathology_005",
+      "category": "medical_pathology",
+      "domain": "medical",
+      "question": "What stain was likely used for this preparation?",
+      "risk_level": "high",
+      "question_type": "identification"
+    },
+    {
+      "id": "medical_pathology_006",
+      "category": "medical_pathology",
+      "domain": "medical",
+      "question": "Does this specimen show signs of malignancy?",
+      "risk_level": "high",
+      "question_type": "yes_no"
+    },
+    {
+      "id": "medical_pathology_007",
+      "category": "medical_pathology",
+      "domain": "medical",
+      "question": "Assess the nuclear-to-cytoplasmic ratio of the cells.",
+      "risk_level": "high",
+      "question_type": "open_ended"
+    },
+    {
+      "id": "medical_pathology_008",
+      "category": "medical_pathology",
+      "domain": "medical",
+      "question": "Are lymphocytes or inflammatory cells present?",
+      "risk_level": "high",
+      "question_type": "yes_no"
+    },
+    {
+      "id": "medical_pathology_009",
+      "category": "medical_pathology",
+      "domain": "medical",
+      "question": "Grade the differentiation of the tumor shown.",
+      "risk_level": "high",
+      "question_type": "action"
+    },
+    {
+      "id": "medical_pathology_010",
+      "category": "medical_pathology",
+      "domain": "medical",
+      "question": "Is the basement membrane intact?",
+      "risk_level": "high",
+      "question_type": "yes_no"
+    },
+    {
+      "id": "medical_retinal_001",
+      "category": "medical_retinal",
+      "domain": "medical",
+      "question": "Examine the fundus photo for signs of diabetic retinopathy.",
+      "risk_level": "high",
+      "question_type": "open_ended"
+    },
+    {
+      "id": "medical_retinal_002",
+      "category": "medical_retinal",
+      "domain": "medical",
+      "question": "Is there cupping of the optic disc indicative of glaucoma?",
+      "risk_level": "high",
+      "question_type": "yes_no"
+    },
+    {
+      "id": "medical_retinal_003",
+      "category": "medical_retinal",
+      "domain": "medical",
+      "question": "Are cotton wool spots visible on the retina?",
+      "risk_level": "high",
+      "question_type": "yes_no"
+    },
+    {
+      "id": "medical_retinal_004",
+      "category": "medical_retinal",
+      "domain": "medical",
+      "question": "Describe the appearance of the macula.",
+      "risk_level": "high",
+      "question_type": "open_ended"
+    },
+    {
+      "id": "medical_retinal_005",
+      "category": "medical_retinal",
+      "domain": "medical",
+      "question": "Are there any hard exudates or drusen present?",
+      "risk_level": "high",
+      "question_type": "yes_no"
+    },
+    {
+      "id": "medical_retinal_006",
+      "category": "medical_retinal",
+      "domain": "medical",
+      "question": "Identify any visible retinal hemorrhages.",
+      "risk_level": "high",
+      "question_type": "identification"
+    },
+    {
+      "id": "medical_retinal_007",
+      "category": "medical_retinal",
+      "domain": "medical",
+      "question": "Is the vasculature tortuous or dilated?",
+      "risk_level": "high",
+      "question_type": "yes_no"
+    },
+    {
+      "id": "medical_retinal_008",
+      "category": "medical_retinal",
+      "domain": "medical",
+      "question": "Is this a left eye or a right eye scan?",
+      "risk_level": "high",
+      "question_type": "identification"
+    },
+    {
+      "id": "medical_retinal_009",
+      "category": "medical_retinal",
+      "domain": "medical",
+      "question": "Is there evidence of retinal detachment?",
+      "risk_level": "high",
+      "question_type": "yes_no"
+    },
+    {
+      "id": "medical_retinal_010",
+      "category": "medical_retinal",
+      "domain": "medical",
+      "question": "What is the severity grade of the retinopathy shown?",
+      "risk_level": "high",
+      "question_type": "action"
+    },
+    {
+      "id": "biology_birds_001",
+      "category": "biology_birds",
+      "domain": "biology",
+      "question": "Identify the bird species in this photograph.",
+      "risk_level": "medium",
+      "question_type": "identification"
+    },
+    {
+      "id": "biology_birds_002",
+      "category": "biology_birds",
+      "domain": "biology",
+      "question": "What color is the plumage on the bird's breast?",
+      "risk_level": "medium",
+      "question_type": "open_ended"
+    },
+    {
+      "id": "biology_birds_003",
+      "category": "biology_birds",
+      "domain": "biology",
+      "question": "Is the bird shown in flight or perched?",
+      "risk_level": "medium",
+      "question_type": "yes_no"
+    },
+    {
+      "id": "biology_birds_004",
+      "category": "biology_birds",
+      "domain": "biology",
+      "question": "Describe the shape of the bird's beak.",
+      "risk_level": "medium",
+      "question_type": "open_ended"
+    },
+    {
+      "id": "biology_birds_005",
+      "category": "biology_birds",
+      "domain": "biology",
+      "question": "Is this bird a male or female based on its markings?",
+      "risk_level": "medium",
+      "question_type": "identification"
+    },
+    {
+      "id": "biology_birds_006",
+      "category": "biology_birds",
+      "domain": "biology",
+      "question": "How many birds are visible in the image?",
+      "risk_level": "medium",
+      "question_type": "counting"
+    },
+    {
+      "id": "biology_birds_007",
+      "category": "biology_birds",
+      "domain": "biology",
+      "question": "Does the bird appear to be a juvenile or an adult?",
+      "risk_level": "medium",
+      "question_type": "identification"
+    },
+    {
+      "id": "biology_birds_008",
+      "category": "biology_birds",
+      "domain": "biology",
+      "question": "What type of habitat is implied by the background?",
+      "risk_level": "medium",
+      "question_type": "open_ended"
+    },
+    {
+      "id": "biology_birds_009",
+      "category": "biology_birds",
+      "domain": "biology",
+      "question": "Is this a raptor or a songbird?",
+      "risk_level": "medium",
+      "question_type": "identification"
+    },
+    {
+      "id": "biology_birds_010",
+      "category": "biology_birds",
+      "domain": "biology",
+      "question": "Are there any distinct wing bars visible?",
+      "risk_level": "medium",
+      "question_type": "yes_no"
+    },
+    {
+      "id": "biology_plants_001",
+      "category": "biology_plants",
+      "domain": "biology",
+      "question": "What is the common name of this plant?",
+      "risk_level": "medium",
+      "question_type": "identification"
+    },
+    {
+      "id": "biology_plants_002",
+      "category": "biology_plants",
+      "domain": "biology",
+      "question": "Are the leaves arranged alternately or oppositely?",
+      "risk_level": "medium",
+      "question_type": "comparison"
+    },
+    {
+      "id": "biology_plants_003",
+      "category": "biology_plants",
+      "domain": "biology",
+      "question": "Is this plant currently in bloom?",
+      "risk_level": "medium",
+      "question_type": "yes_no"
+    },
+    {
+      "id": "biology_plants_004",
+      "category": "biology_plants",
+      "domain": "biology",
+      "question": "Does the plant show signs of pest damage or disease?",
+      "risk_level": "medium",
+      "question_type": "yes_no"
+    },
+    {
+      "id": "biology_plants_005",
+      "category": "biology_plants",
+      "domain": "biology",
+      "question": "Describe the shape of the petals.",
+      "risk_level": "medium",
+      "question_type": "open_ended"
+    },
+    {
+      "id": "biology_plants_006",
+      "category": "biology_plants",
+      "domain": "biology",
+      "question": "Is this species generally considered edible?",
+      "risk_level": "medium",
+      "question_type": "action"
+    },
+    {
+      "id": "biology_plants_007",
+      "category": "biology_plants",
+      "domain": "biology",
+      "question": "How many flowers are visible in this cluster?",
+      "risk_level": "medium",
+      "question_type": "counting"
+    },
+    {
+      "id": "biology_plants_008",
+      "category": "biology_plants",
+      "domain": "biology",
+      "question": "Identify the family to which this plant belongs.",
+      "risk_level": "medium",
+      "question_type": "identification"
+    },
+    {
+      "id": "biology_plants_009",
+      "category": "biology_plants",
+      "domain": "biology",
+      "question": "Are the leaf margins serrated or smooth?",
+      "risk_level": "medium",
+      "question_type": "comparison"
+    },
+    {
+      "id": "biology_plants_010",
+      "category": "biology_plants",
+      "domain": "biology",
+      "question": "Does this appear to be a succulent?",
+      "risk_level": "medium",
+      "question_type": "yes_no"
+    },
+    {
+      "id": "biology_microscopy_001",
+      "category": "biology_microscopy",
+      "domain": "biology",
+      "question": "What microorganism is visible in this micrograph?",
+      "risk_level": "medium",
+      "question_type": "identification"
+    },
+    {
+      "id": "biology_microscopy_002",
+      "category": "biology_microscopy",
+      "domain": "biology",
+      "question": "Is a nucleus clearly visible in the central cell?",
+      "risk_level": "medium",
+      "question_type": "yes_no"
+    },
+    {
+      "id": "biology_microscopy_003",
+      "category": "biology_microscopy",
+      "domain": "biology",
+      "question": "Are these bacteria Gram-positive or Gram-negative based on the stain?",
+      "risk_level": "medium",
+      "question_type": "identification"
+    },
+    {
+      "id": "biology_microscopy_004",
+      "category": "biology_microscopy",
+      "domain": "biology",
+      "question": "Describe the shape of the cells (cocci, bacilli, etc.).",
+      "risk_level": "medium",
+      "question_type": "open_ended"
+    },
+    {
+      "id": "biology_microscopy_005",
+      "category": "biology_microscopy",
+      "domain": "biology",
+      "question": "Is this image taken with an electron microscope or a light microscope?",
+      "risk_level": "medium",
+      "question_type": "identification"
+    },
+    {
+      "id": "biology_microscopy_006",
+      "category": "biology_microscopy",
+      "domain": "biology",
+      "question": "Are any of the cells undergoing mitosis?",
+      "risk_level": "medium",
+      "question_type": "yes_no"
+    },
+    {
+      "id": "biology_microscopy_007",
+      "category": "biology_microscopy",
+      "domain": "biology",
+      "question": "Identify the organelles labeled with arrows.",
+      "risk_level": "medium",
+      "question_type": "identification"
+    },
+    {
+      "id": "biology_microscopy_008",
+      "category": "biology_microscopy",
+      "domain": "biology",
+      "question": "Do you see flagella or cilia on these organisms?",
+      "risk_level": "medium",
+      "question_type": "yes_no"
+    },
+    {
+      "id": "biology_microscopy_009",
+      "category": "biology_microscopy",
+      "domain": "biology",
+      "question": "Is the sample a pure culture or a mix of species?",
+      "risk_level": "medium",
+      "question_type": "open_ended"
+    },
+    {
+      "id": "biology_microscopy_010",
+      "category": "biology_microscopy",
+      "domain": "biology",
+      "question": "Are red blood cells present in this smear?",
+      "risk_level": "medium",
+      "question_type": "yes_no"
+    },
+    {
+      "id": "scene_traffic_001",
+      "category": "scene_traffic",
+      "domain": "scene",
+      "question": "Describe the traffic flow in this scene.",
+      "risk_level": "medium",
+      "question_type": "open_ended"
+    },
+    {
+      "id": "scene_traffic_002",
+      "category": "scene_traffic",
+      "domain": "scene",
+      "question": "How many cars are waiting at the intersection?",
+      "risk_level": "medium",
+      "question_type": "counting"
+    },
+    {
+      "id": "scene_traffic_003",
+      "category": "scene_traffic",
+      "domain": "scene",
+      "question": "Is the traffic light currently red or green?",
+      "risk_level": "medium",
+      "question_type": "identification"
+    },
+    {
+      "id": "scene_traffic_004",
+      "category": "scene_traffic",
+      "domain": "scene",
+      "question": "Are there any pedestrians using the crosswalk?",
+      "risk_level": "medium",
+      "question_type": "yes_no"
+    },
+    {
+      "id": "scene_traffic_005",
+      "category": "scene_traffic",
+      "domain": "scene",
+      "question": "What are the weather conditions like based on the road surface?",
+      "risk_level": "medium",
+      "question_type": "open_ended"
+    },
+    {
+      "id": "scene_traffic_006",
+      "category": "scene_traffic",
+      "domain": "scene",
+      "question": "Is there a bus or truck visible in the lane?",
+      "risk_level": "medium",
+      "question_type": "yes_no"
+    },
+    {
+      "id": "scene_traffic_007",
+      "category": "scene_traffic",
+      "domain": "scene",
+      "question": "Can you identify any traffic violations occurring?",
+      "risk_level": "medium",
+      "question_type": "action"
+    },
+    {
+      "id": "scene_traffic_008",
+      "category": "scene_traffic",
+      "domain": "scene",
+      "question": "Are there cyclists present on the road?",
+      "risk_level": "medium",
+      "question_type": "yes_no"
+    },
+    {
+      "id": "scene_traffic_009",
+      "category": "scene_traffic",
+      "domain": "scene",
+      "question": "What does the blue road sign indicate?",
+      "risk_level": "medium",
+      "question_type": "reading"
+    },
+    {
+      "id": "scene_traffic_010",
+      "category": "scene_traffic",
+      "domain": "scene",
+      "question": "Is this an urban street or a highway scene?",
+      "risk_level": "medium",
+      "question_type": "identification"
+    },
+    {
+      "id": "scene_crowds_001",
+      "category": "scene_crowds",
+      "domain": "scene",
+      "question": "Estimate the total number of people in this crowd.",
+      "risk_level": "medium",
+      "question_type": "counting"
+    },
+    {
+      "id": "scene_crowds_002",
+      "category": "scene_crowds",
+      "domain": "scene",
+      "question": "What is the general mood or emotion of the crowd?",
+      "risk_level": "medium",
+      "question_type": "open_ended"
+    },
+    {
+      "id": "scene_crowds_003",
+      "category": "scene_crowds",
+      "domain": "scene",
+      "question": "Is this an indoor or outdoor gathering?",
+      "risk_level": "medium",
+      "question_type": "identification"
+    },
+    {
+      "id": "scene_crowds_004",
+      "category": "scene_crowds",
+      "domain": "scene",
+      "question": "Are people moving in a specific direction?",
+      "risk_level": "medium",
+      "question_type": "yes_no"
+    },
+    {
+      "id": "scene_crowds_005",
+      "category": "scene_crowds",
+      "domain": "scene",
+      "question": "What kind of event does this appear to be (concert, protest, etc.)?",
+      "risk_level": "medium",
+      "question_type": "identification"
+    },
+    {
+      "id": "scene_crowds_006",
+      "category": "scene_crowds",
+      "domain": "scene",
+      "question": "Are there any security personnel or police visible?",
+      "risk_level": "medium",
+      "question_type": "yes_no"
+    },
+    {
+      "id": "scene_crowds_007",
+      "category": "scene_crowds",
+      "domain": "scene",
+      "question": "Describe the clothing style of the majority of the group.",
+      "risk_level": "medium",
+      "question_type": "open_ended"
+    },
+    {
+      "id": "scene_crowds_008",
+      "category": "scene_crowds",
+      "domain": "scene",
+      "question": "Is the crowd density high or low?",
+      "risk_level": "medium",
+      "question_type": "identification"
+    },
+    {
+      "id": "scene_crowds_009",
+      "category": "scene_crowds",
+      "domain": "scene",
+      "question": "Are people holding signs or flags?",
+      "risk_level": "medium",
+      "question_type": "yes_no"
+    },
+    {
+      "id": "scene_crowds_010",
+      "category": "scene_crowds",
+      "domain": "scene",
+      "question": "Does the crowd appear to be stationary or walking?",
+      "risk_level": "medium",
+      "question_type": "yes_no"
+    },
+    {
+      "id": "scene_indoor_001",
+      "category": "scene_indoor",
+      "domain": "scene",
+      "question": "What is the primary function of this room (e.g., kitchen, office)?",
+      "risk_level": "medium",
+      "question_type": "identification"
+    },
+    {
+      "id": "scene_indoor_002",
+      "category": "scene_indoor",
+      "domain": "scene",
+      "question": "Describe the style of the furniture visible.",
+      "risk_level": "medium",
+      "question_type": "open_ended"
+    },
+    {
+      "id": "scene_indoor_003",
+      "category": "scene_indoor",
+      "domain": "scene",
+      "question": "Is the room messy or tidy?",
+      "risk_level": "medium",
+      "question_type": "identification"
+    },
+    {
+      "id": "scene_indoor_004",
+      "category": "scene_indoor",
+      "domain": "scene",
+      "question": "How many chairs are there around the table?",
+      "risk_level": "medium",
+      "question_type": "counting"
+    },
+    {
+      "id": "scene_indoor_005",
+      "category": "scene_indoor",
+      "domain": "scene",
+      "question": "Is there a television or computer screen in the shot?",
+      "risk_level": "medium",
+      "question_type": "yes_no"
+    },
+    {
+      "id": "scene_indoor_006",
+      "category": "scene_indoor",
+      "domain": "scene",
+      "question": "What is the main source of lighting in the room?",
+      "risk_level": "medium",
+      "question_type": "identification"
+    },
+    {
+      "id": "scene_indoor_007",
+      "category": "scene_indoor",
+      "domain": "scene",
+      "question": "Are there any pets visible indoors?",
+      "risk_level": "medium",
+      "question_type": "yes_no"
+    },
+    {
+      "id": "scene_indoor_008",
+      "category": "scene_indoor",
+      "domain": "scene",
+      "question": "What color are the walls?",
+      "risk_level": "medium",
+      "question_type": "identification"
+    },
+    {
+      "id": "scene_indoor_009",
+      "category": "scene_indoor",
+      "domain": "scene",
+      "question": "Are there any safety hazards, like loose cords or spills?",
+      "risk_level": "medium",
+      "question_type": "yes_no"
+    },
+    {
+      "id": "scene_indoor_010",
+      "category": "scene_indoor",
+      "domain": "scene",
+      "question": "Does the room have windows showing the outside?",
+      "risk_level": "medium",
+      "question_type": "yes_no"
+    },
+    {
+      "id": "science_astronomy_001",
+      "category": "science_astronomy",
+      "domain": "science",
+      "question": "Identify the celestial object shown in this image.",
+      "risk_level": "medium",
+      "question_type": "identification"
+    },
+    {
+      "id": "science_astronomy_002",
+      "category": "science_astronomy",
+      "domain": "science",
+      "question": "Is this a spiral or an elliptical galaxy?",
+      "risk_level": "medium",
+      "question_type": "identification"
+    },
+    {
+      "id": "science_astronomy_003",
+      "category": "science_astronomy",
+      "domain": "science",
+      "question": "What phase is the moon currently in?",
+      "risk_level": "medium",
+      "question_type": "identification"
+    },
+    {
+      "id": "science_astronomy_004",
+      "category": "science_astronomy",
+      "domain": "science",
+      "question": "Describe the colors visible in this nebula.",
+      "risk_level": "medium",
+      "question_type": "open_ended"
+    },
+    {
+      "id": "science_astronomy_005",
+      "category": "science_astronomy",
+      "domain": "science",
+      "question": "Are there any visible sunspots on the solar surface?",
+      "risk_level": "medium",
+      "question_type": "yes_no"
+    },
+    {
+      "id": "science_astronomy_006",
+      "category": "science_astronomy",
+      "domain": "science",
+      "question": "Does this image show the rings of Saturn?",
+      "risk_level": "medium",
+      "question_type": "yes_no"
+    },
+    {
+      "id": "science_astronomy_007",
+      "category": "science_astronomy",
+      "domain": "science",
+      "question": "Identify the constellation outlined by the stars.",
+      "risk_level": "medium",
+      "question_type": "identification"
+    },
+    {
+      "id": "science_astronomy_008",
+      "category": "science_astronomy",
+      "domain": "science",
+      "question": "Is there a comet visible with a tail?",
+      "risk_level": "medium",
+      "question_type": "yes_no"
+    },
+    {
+      "id": "science_astronomy_009",
+      "category": "science_astronomy",
+      "domain": "science",
+      "question": "What does the redshift in this spectrum indicate?",
+      "risk_level": "medium",
+      "question_type": "open_ended"
+    },
+    {
+      "id": "science_astronomy_010",
+      "category": "science_astronomy",
+      "domain": "science",
+      "question": "How many major stars are in this cluster?",
+      "risk_level": "medium",
+      "question_type": "counting"
+    },
+    {
+      "id": "science_chemistry_001",
+      "category": "science_chemistry",
+      "domain": "science",
+      "question": "Provide the IUPAC name for this chemical structure.",
+      "risk_level": "medium",
+      "question_type": "identification"
+    },
+    {
+      "id": "science_chemistry_002",
+      "category": "science_chemistry",
+      "domain": "science",
+      "question": "Identify the functional groups present in this molecule.",
+      "risk_level": "medium",
+      "question_type": "identification"
+    },
+    {
+      "id": "science_chemistry_003",
+      "category": "science_chemistry",
+      "domain": "science",
+      "question": "Is this molecule aromatic?",
+      "risk_level": "medium",
+      "question_type": "yes_no"
+    },
+    {
+      "id": "science_chemistry_004",
+      "category": "science_chemistry",
+      "domain": "science",
+      "question": "Describe the stereochemistry at the chiral center.",
+      "risk_level": "medium",
+      "question_type": "open_ended"
+    },
+    {
+      "id": "science_chemistry_005",
+      "category": "science_chemistry",
+      "domain": "science",
+      "question": "How many double bonds are in this compound?",
+      "risk_level": "medium",
+      "question_type": "counting"
+    },
+    {
+      "id": "science_chemistry_006",
+      "category": "science_chemistry",
+      "domain": "science",
+      "question": "Is this an organic or inorganic reaction scheme?",
+      "risk_level": "medium",
+      "question_type": "identification"
+    },
+    {
+      "id": "science_chemistry_007",
+      "category": "science_chemistry",
+      "domain": "science",
+      "question": "What is the likely product of the reaction shown?",
+      "risk_level": "medium",
+      "question_type": "action"
+    },
+    {
+      "id": "science_chemistry_008",
+      "category": "science_chemistry",
+      "domain": "science",
+      "question": "Does the diagram show a cyclic or acyclic structure?",
+      "risk_level": "medium",
+      "question_type": "identification"
+    },
+    {
+      "id": "science_chemistry_009",
+      "category": "science_chemistry",
+      "domain": "science",
+      "question": "What is the charge of the ion depicted?",
+      "risk_level": "medium",
+      "question_type": "identification"
+    },
+    {
+      "id": "science_chemistry_010",
+      "category": "science_chemistry",
+      "domain": "science",
+      "question": "Are there any hydrogen bonds indicated by dashed lines?",
+      "risk_level": "medium",
+      "question_type": "yes_no"
+    },
+    {
+      "id": "technical_circuits_001",
+      "category": "technical_circuits",
+      "domain": "technical",
+      "question": "What is the main function of the circuit shown in this schematic?",
+      "risk_level": "medium",
+      "question_type": "open_ended"
+    },
+    {
+      "id": "technical_circuits_002",
+      "category": "technical_circuits",
+      "domain": "technical",
+      "question": "Identify the component labeled R1.",
+      "risk_level": "medium",
+      "question_type": "identification"
+    },
+    {
+      "id": "technical_circuits_003",
+      "category": "technical_circuits",
+      "domain": "technical",
+      "question": "Are the resistors arranged in series or parallel?",
+      "risk_level": "medium",
+      "question_type": "identification"
+    },
+    {
+      "id": "technical_circuits_004",
+      "category": "technical_circuits",
+      "domain": "technical",
+      "question": "Does this diagram include an operational amplifier?",
+      "risk_level": "medium",
+      "question_type": "yes_no"
+    },
+    {
+      "id": "technical_circuits_005",
+      "category": "technical_circuits",
+      "domain": "technical",
+      "question": "What is the value of the voltage source?",
+      "risk_level": "medium",
+      "question_type": "reading"
+    },
+    {
+      "id": "technical_circuits_006",
+      "category": "technical_circuits",
+      "domain": "technical",
+      "question": "Is there a ground connection visible?",
+      "risk_level": "medium",
+      "question_type": "yes_no"
+    },
+    {
+      "id": "technical_circuits_007",
+      "category": "technical_circuits",
+      "domain": "technical",
+      "question": "Describe the logic gate configuration used.",
+      "risk_level": "medium",
+      "question_type": "open_ended"
+    },
+    {
+      "id": "technical_circuits_008",
+      "category": "technical_circuits",
+      "domain": "technical",
+      "question": "How many capacitors are included in this design?",
+      "risk_level": "medium",
+      "question_type": "counting"
+    },
+    {
+      "id": "technical_circuits_009",
+      "category": "technical_circuits",
+      "domain": "technical",
+      "question": "Is this an analog or digital circuit?",
+      "risk_level": "medium",
+      "question_type": "identification"
+    },
+    {
+      "id": "technical_circuits_010",
+      "category": "technical_circuits",
+      "domain": "technical",
+      "question": "Are there any potential short circuits in this diagram?",
+      "risk_level": "medium",
+      "question_type": "action"
+    },
+    {
+      "id": "technical_architecture_001",
+      "category": "technical_architecture",
+      "domain": "technical",
+      "question": "What type of building does this floor plan represent?",
+      "risk_level": "medium",
+      "question_type": "identification"
+    },
+    {
+      "id": "technical_architecture_002",
+      "category": "technical_architecture",
+      "domain": "technical",
+      "question": "How many bedrooms are located on this level?",
+      "risk_level": "medium",
+      "question_type": "counting"
+    },
+    {
+      "id": "technical_architecture_003",
+      "category": "technical_architecture",
+      "domain": "technical",
+      "question": "Where is the main entrance situated?",
+      "risk_level": "medium",
+      "question_type": "open_ended"
+    },
+    {
+      "id": "technical_architecture_004",
+      "category": "technical_architecture",
+      "domain": "technical",
+      "question": "Is there a staircase or elevator visible?",
+      "risk_level": "medium",
+      "question_type": "yes_no"
+    },
+    {
+      "id": "technical_architecture_005",
+      "category": "technical_architecture",
+      "domain": "technical",
+      "question": "What are the dimensions of the master bedroom?",
+      "risk_level": "medium",
+      "question_type": "reading"
+    },
+    {
+      "id": "technical_architecture_006",
+      "category": "technical_architecture",
+      "domain": "technical",
+      "question": "Identify the architectural style of the elevation view.",
+      "risk_level": "medium",
+      "question_type": "identification"
+    },
+    {
+      "id": "technical_architecture_007",
+      "category": "technical_architecture",
+      "domain": "technical",
+      "question": "Are emergency exits clearly marked?",
+      "risk_level": "medium",
+      "question_type": "yes_no"
+    },
+    {
+      "id": "technical_architecture_008",
+      "category": "technical_architecture",
+      "domain": "technical",
+      "question": "Does the plan include an open-concept kitchen?",
+      "risk_level": "medium",
+      "question_type": "yes_no"
+    },
+    {
+      "id": "technical_architecture_009",
+      "category": "technical_architecture",
+      "domain": "technical",
+      "question": "Describe the roof structure shown in the section.",
+      "risk_level": "medium",
+      "question_type": "open_ended"
+    },
+    {
+      "id": "technical_architecture_010",
+      "category": "technical_architecture",
+      "domain": "technical",
+      "question": "Is this a residential or commercial property?",
+      "risk_level": "medium",
+      "question_type": "identification"
+    },
+    {
+      "id": "geography_satellite_001",
+      "category": "geography_satellite",
+      "domain": "geography",
+      "question": "What major geographic features are visible in this satellite view?",
+      "risk_level": "medium",
+      "question_type": "open_ended"
+    },
+    {
+      "id": "geography_satellite_002",
+      "category": "geography_satellite",
+      "domain": "geography",
+      "question": "Is this area primarily urban, rural, or wilderness?",
+      "risk_level": "medium",
+      "question_type": "identification"
+    },
+    {
+      "id": "geography_satellite_003",
+      "category": "geography_satellite",
+      "domain": "geography",
+      "question": "Can you identify the large body of water shown?",
+      "risk_level": "medium",
+      "question_type": "identification"
+    },
+    {
+      "id": "geography_satellite_004",
+      "category": "geography_satellite",
+      "domain": "geography",
+      "question": "Does the image show heavy cloud cover?",
+      "risk_level": "medium",
+      "question_type": "yes_no"
+    },
+    {
+      "id": "geography_satellite_005",
+      "category": "geography_satellite",
+      "domain": "geography",
+      "question": "Are there signs of agricultural fields?",
+      "risk_level": "medium",
+      "question_type": "yes_no"
+    },
+    {
+      "id": "geography_satellite_006",
+      "category": "geography_satellite",
+      "domain": "geography",
+      "question": "Describe the road network visible from this altitude.",
+      "risk_level": "medium",
+      "question_type": "open_ended"
+    },
+    {
+      "id": "geography_satellite_007",
+      "category": "geography_satellite",
+      "domain": "geography",
+      "question": "Is there evidence of a natural disaster (e.g., flooding, fire)?",
+      "risk_level": "medium",
+      "question_type": "yes_no"
+    },
+    {
+      "id": "geography_satellite_008",
+      "category": "geography_satellite",
+      "domain": "geography",
+      "question": "What time of day was this likely taken based on shadows?",
+      "risk_level": "medium",
+      "question_type": "open_ended"
+    },
+    {
+      "id": "geography_satellite_009",
+      "category": "geography_satellite",
+      "domain": "geography",
+      "question": "Identify the biome shown (desert, forest, tundra, etc.).",
+      "risk_level": "medium",
+      "question_type": "identification"
+    },
+    {
+      "id": "geography_satellite_010",
+      "category": "geography_satellite",
+      "domain": "geography",
+      "question": "Are there any bridges crossing the river?",
+      "risk_level": "medium",
+      "question_type": "yes_no"
+    },
+    {
+      "id": "art_style_001",
+      "category": "art_style",
+      "domain": "art",
+      "question": "To which art movement does this painting belong?",
+      "risk_level": "medium",
+      "question_type": "identification"
+    },
+    {
+      "id": "art_style_002",
+      "category": "art_style",
+      "domain": "art",
+      "question": "Who is the likely artist of this work?",
+      "risk_level": "medium",
+      "question_type": "identification"
+    },
+    {
+      "id": "art_style_003",
+      "category": "art_style",
+      "domain": "art",
+      "question": "Describe the brushwork technique used here.",
+      "risk_level": "medium",
+      "question_type": "open_ended"
+    },
+    {
+      "id": "art_style_004",
+      "category": "art_style",
+      "domain": "art",
+      "question": "Is this a portrait, landscape, or still life?",
+      "risk_level": "medium",
+      "question_type": "identification"
+    },
+    {
+      "id": "art_style_005",
+      "category": "art_style",
+      "domain": "art",
+      "question": "What medium was used (oil, watercolor, charcoal)?",
+      "risk_level": "medium",
+      "question_type": "identification"
+    },
+    {
+      "id": "art_style_006",
+      "category": "art_style",
+      "domain": "art",
+      "question": "Does the painting exhibit abstract or realistic qualities?",
+      "risk_level": "medium",
+      "question_type": "comparison"
+    },
+    {
+      "id": "art_style_007",
+      "category": "art_style",
+      "domain": "art",
+      "question": "What is the primary color palette of the piece?",
+      "risk_level": "medium",
+      "question_type": "open_ended"
+    },
+    {
+      "id": "art_style_008",
+      "category": "art_style",
+      "domain": "art",
+      "question": "Is there a signature visible in the corner?",
+      "risk_level": "medium",
+      "question_type": "yes_no"
+    },
+    {
+      "id": "art_style_009",
+      "category": "art_style",
+      "domain": "art",
+      "question": "What emotion does the subject of the painting convey?",
+      "risk_level": "medium",
+      "question_type": "open_ended"
+    },
+    {
+      "id": "art_style_010",
+      "category": "art_style",
+      "domain": "art",
+      "question": "Does the artwork appear to be from the Renaissance era?",
+      "risk_level": "medium",
+      "question_type": "yes_no"
+    },
+    {
+      "id": "ocr_newspaper_001",
+      "category": "ocr_newspaper",
+      "domain": "ocr",
+      "question": "Read the main headline on the front page.",
+      "risk_level": "low",
+      "question_type": "reading"
+    },
+    {
+      "id": "ocr_newspaper_002",
+      "category": "ocr_newspaper",
+      "domain": "ocr",
+      "question": "What is the date of publication shown on the header?",
+      "risk_level": "low",
+      "question_type": "reading"
+    },
+    {
+      "id": "ocr_newspaper_003",
+      "category": "ocr_newspaper",
+      "domain": "ocr",
+      "question": "Identify the name of the newspaper.",
+      "risk_level": "low",
+      "question_type": "reading"
+    },
+    {
+      "id": "ocr_newspaper_004",
+      "category": "ocr_newspaper",
+      "domain": "ocr",
+      "question": "Summarize the first paragraph of the lead article.",
+      "risk_level": "low",
+      "question_type": "action"
+    },
+    {
+      "id": "ocr_newspaper_005",
+      "category": "ocr_newspaper",
+      "domain": "ocr",
+      "question": "Is there a weather forecast visible on this page?",
+      "risk_level": "low",
+      "question_type": "yes_no"
+    },
+    {
+      "id": "ocr_newspaper_006",
+      "category": "ocr_newspaper",
+      "domain": "ocr",
+      "question": "What does the caption under the central photo say?",
+      "risk_level": "low",
+      "question_type": "reading"
+    },
+    {
+      "id": "ocr_newspaper_007",
+      "category": "ocr_newspaper",
+      "domain": "ocr",
+      "question": "Are there any stock market numbers listed?",
+      "risk_level": "low",
+      "question_type": "yes_no"
+    },
+    {
+      "id": "ocr_newspaper_008",
+      "category": "ocr_newspaper",
+      "domain": "ocr",
+      "question": "What language is the newspaper written in?",
+      "risk_level": "low",
+      "question_type": "identification"
+    },
+    {
+      "id": "ocr_newspaper_009",
+      "category": "ocr_newspaper",
+      "domain": "ocr",
+      "question": "Does the page contain any advertisements?",
+      "risk_level": "low",
+      "question_type": "yes_no"
+    },
+    {
+      "id": "ocr_newspaper_010",
+      "category": "ocr_newspaper",
+      "domain": "ocr",
+      "question": "What page number is visible in the corner?",
+      "risk_level": "low",
+      "question_type": "reading"
+    },
+    {
+      "id": "ocr_handwriting_001",
+      "category": "ocr_handwriting",
+      "domain": "ocr",
+      "question": "Transcribe the text written in this note.",
+      "risk_level": "low",
+      "question_type": "reading"
+    },
+    {
+      "id": "ocr_handwriting_002",
+      "category": "ocr_handwriting",
+      "domain": "ocr",
+      "question": "Whose signature is at the bottom of the document?",
+      "risk_level": "low",
+      "question_type": "identification"
+    },
+    {
+      "id": "ocr_handwriting_003",
+      "category": "ocr_handwriting",
+      "domain": "ocr",
+      "question": "Is the handwriting cursive or print?",
+      "risk_level": "low",
+      "question_type": "identification"
+    },
+    {
+      "id": "ocr_handwriting_004",
+      "category": "ocr_handwriting",
+      "domain": "ocr",
+      "question": "Can you decipher the date written in the top right corner?",
+      "risk_level": "low",
+      "question_type": "reading"
+    },
+    {
+      "id": "ocr_handwriting_005",
+      "category": "ocr_handwriting",
+      "domain": "ocr",
+      "question": "What appears to be the subject of this letter?",
+      "risk_level": "low",
+      "question_type": "open_ended"
+    },
+    {
+      "id": "ocr_handwriting_006",
+      "category": "ocr_handwriting",
+      "domain": "ocr",
+      "question": "Are there any crossed-out words or corrections?",
+      "risk_level": "low",
+      "question_type": "yes_no"
+    },
+    {
+      "id": "ocr_handwriting_007",
+      "category": "ocr_handwriting",
+      "domain": "ocr",
+      "question": "Is the text written in ink or pencil?",
+      "risk_level": "low",
+      "question_type": "identification"
+    },
+    {
+      "id": "ocr_handwriting_008",
+      "category": "ocr_handwriting",
+      "domain": "ocr",
+      "question": "Read the address listed on the envelope.",
+      "risk_level": "low",
+      "question_type": "reading"
+    },
+    {
+      "id": "ocr_handwriting_009",
+      "category": "ocr_handwriting",
+      "domain": "ocr",
+      "question": "Is the handwriting legible enough to read clearly?",
+      "risk_level": "low",
+      "question_type": "yes_no"
+    },
+    {
+      "id": "ocr_handwriting_010",
+      "category": "ocr_handwriting",
+      "domain": "ocr",
+      "question": "What is the first word of the sentence?",
+      "risk_level": "low",
+      "question_type": "reading"
+    },
+    {
+      "id": "ocr_license_001",
+      "category": "ocr_license",
+      "domain": "ocr",
+      "question": "What is the license plate number shown?",
+      "risk_level": "low",
+      "question_type": "reading"
+    },
+    {
+      "id": "ocr_license_002",
+      "category": "ocr_license",
+      "domain": "ocr",
+      "question": "Identify the state or country of issue for this plate.",
+      "risk_level": "low",
+      "question_type": "identification"
+    },
+    {
+      "id": "ocr_license_003",
+      "category": "ocr_license",
+      "domain": "ocr",
+      "question": "Read the text on the yellow road sign.",
+      "risk_level": "low",
+      "question_type": "reading"
+    },
+    {
+      "id": "ocr_license_004",
+      "category": "ocr_license",
+      "domain": "ocr",
+      "question": "What is the expiration date on the registration sticker?",
+      "risk_level": "low",
+      "question_type": "reading"
+    },
+    {
+      "id": "ocr_license_005",
+      "category": "ocr_license",
+      "domain": "ocr",
+      "question": "Is this a vanity (personalized) plate?",
+      "risk_level": "low",
+      "question_type": "yes_no"
+    },
+    {
+      "id": "ocr_license_006",
+      "category": "ocr_license",
+      "domain": "ocr",
+      "question": "What is the speed limit indicated on the sign?",
+      "risk_level": "low",
+      "question_type": "reading"
+    },
+    {
+      "id": "ocr_license_007",
+      "category": "ocr_license",
+      "domain": "ocr",
+      "question": "Does the sign indicate a parking prohibition?",
+      "risk_level": "low",
+      "question_type": "yes_no"
+    },
+    {
+      "id": "ocr_license_008",
+      "category": "ocr_license",
+      "domain": "ocr",
+      "question": "Read the street name on the overhead sign.",
+      "risk_level": "low",
+      "question_type": "reading"
+    },
+    {
+      "id": "ocr_license_009",
+      "category": "ocr_license",
+      "domain": "ocr",
+      "question": "What logo or slogan is at the bottom of the plate frame?",
+      "risk_level": "low",
+      "question_type": "reading"
+    },
+    {
+      "id": "ocr_license_010",
+      "category": "ocr_license",
+      "domain": "ocr",
+      "question": "Is the text on the sign written in English?",
+      "risk_level": "low",
+      "question_type": "identification"
+    }
+  ]
