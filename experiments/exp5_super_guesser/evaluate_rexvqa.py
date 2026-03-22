@@ -66,16 +66,25 @@ def run_inference(model, tokenizer, items: List[Dict]) -> List[Dict]:
 
 
 def evaluate(results: List[Dict]) -> Dict:
-    """Simple accuracy evaluation."""
+    """MCQ accuracy evaluation."""
+    import re
     correct = 0
     total = len(results)
 
     for r in results:
-        gt = r["ground_truth"].strip().lower()
-        pred = r["response"].strip().lower()
+        gt = r["ground_truth"].strip().upper()
+        pred_text = r["response"].strip()
 
-        # Simple match
-        if gt == pred or gt in pred or pred in gt:
+        # Extract answer letter from [[X]] format first
+        matches = re.findall(r'\[\[([A-D])\]\]', pred_text)
+        if matches:
+            pred = matches[-1].upper()
+        else:
+            # Fallback: look for standalone letter at start or "Answer: X"
+            match = re.search(r'(?:^|\b)([A-D])(?:\b|\.|\))', pred_text)
+            pred = match.group(1).upper() if match else pred_text.strip()[:1].upper()
+
+        if pred == gt:
             correct += 1
 
     return {
@@ -107,12 +116,26 @@ def main():
         sys.exit(1)
 
     print(f"Loading model from {checkpoint_path}...")
-    tokenizer = AutoTokenizer.from_pretrained(checkpoint_path)
-    model = AutoModelForCausalLM.from_pretrained(
-        checkpoint_path,
-        torch_dtype=torch.bfloat16,
-        device_map="auto",
-    )
+
+    # LoRA checkpoint: load base model + merge adapter
+    adapter_config = checkpoint_path / "adapter_config.json"
+    if adapter_config.exists():
+        from peft import PeftModel
+        with open(adapter_config) as f:
+            config = json.load(f)
+        base_model_name = config.get("base_model_name_or_path", "Qwen/Qwen2.5-3B-Instruct")
+        print(f"  Loading base model: {base_model_name}")
+        base_model = AutoModelForCausalLM.from_pretrained(
+            base_model_name, torch_dtype=torch.bfloat16, device_map="auto")
+        print(f"  Loading LoRA adapter from: {checkpoint_path}")
+        model = PeftModel.from_pretrained(base_model, str(checkpoint_path))
+        model = model.merge_and_unload()
+        tokenizer = AutoTokenizer.from_pretrained(base_model_name)
+    else:
+        # Full model checkpoint
+        tokenizer = AutoTokenizer.from_pretrained(checkpoint_path)
+        model = AutoModelForCausalLM.from_pretrained(
+            checkpoint_path, torch_dtype=torch.bfloat16, device_map="auto")
 
     test_path = Path(args.test_data)
     print(f"Loading test data from {test_path}...")
