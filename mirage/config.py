@@ -13,9 +13,11 @@ from pathlib import Path
 
 ROOT_DIR = Path(__file__).parent.parent
 DATA_DIR = ROOT_DIR / "data"
+SAMPLE_DATA_DIR = DATA_DIR / "sample_data"
 RESULTS_DIR = ROOT_DIR / "results"
 BATCH_REQUESTS_DIR = ROOT_DIR / "batch_requests"
 BATCH_RESPONSES_DIR = ROOT_DIR / "batch_responses"
+QUANTISED_MODELS_DIR = ROOT_DIR / "models" / "quantised_ext" / "quants"
 
 # Create directories if they don't exist
 for dir_path in [DATA_DIR, RESULTS_DIR, BATCH_REQUESTS_DIR, BATCH_RESPONSES_DIR]:
@@ -155,6 +157,13 @@ MODELS = {
         "model": "claude-sonnet-4-5@20251101",
         "supports_batch": True,
     },
+
+    # Qwen VL local models via HF
+    "qwen-3-vl-8b-instruct": {
+        "type": "qwen_local",
+        "model": "Qwen/Qwen3-VL-8B-Instruct",
+        "supports_batch": True
+    }
 }
 
 # =============================================================================

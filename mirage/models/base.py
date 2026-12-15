@@ -11,7 +11,7 @@ class Message:
     """A chat message with optional image support."""
     role: str  # "system", "user", "assistant"
     content: str
-    images: List[bytes] = field(default_factory=list)  # List of image bytes
+    images: List[bytes | str] = field(default_factory=list)  # List of image bytes; Qwen-3-VL's processor accepts image paths TODO: adjust formatters to accept image paths too
 
     def to_openai_format(self, include_images: bool = True) -> Dict[str, Any]:
         """Convert message to OpenAI API format."""
@@ -109,6 +109,28 @@ class Message:
         role = "user" if self.role == "user" else "model"
         return {"role": role, "parts": parts}
 
+    def to_qwen_format(self, include_images=True) -> Dict[str, Any]:
+        try:
+            content_body = []
+
+            if include_images:
+                for image in self.images:
+                    content_body.append({
+                        "type": "image",
+                        "image": image
+                    })
+
+            # TODO: test how placing the text before the image affects mirage behaviour /edge case.
+            if message.content:
+                content_body.append({
+                    "type": "text",
+                    "text": self.content
+                })
+
+            return { "role": self.role, "content": content_body }
+        except Exception as e:
+            print("warning: to_qwen_format failed. returning empty dict.\n" + str(e))
+            return {}
 
 @dataclass
 class ModelResponse:
@@ -124,9 +146,11 @@ class BaseModel(ABC):
 
     MODEL_TYPE: str = ""
 
-    def __init__(self, model_name: str, **generation_kwargs):
+    def __init__(self, model_name: str, model=None, tokeniser=None, **generation_kwargs):
         self.model_name = model_name
         self.generation_kwargs = generation_kwargs
+        self.model = model
+        self.tokeniser = tokeniser
 
     @property
     def name(self) -> str:
@@ -143,7 +167,6 @@ class BaseModel(ABC):
         import asyncio
         tasks = [self.generate(messages) for messages in message_batches]
         return await asyncio.gather(*tasks)
-
 
 class ModelRegistry:
     """Registry for model classes."""
