@@ -1,0 +1,7 @@
+[
+    {
+        "name": "qwen-3-vl-8b-instruct",
+        "path": "models/local/Qwen-3-VL-8B-Instruct/original",
+        "kwargs": {}
+    }
+]

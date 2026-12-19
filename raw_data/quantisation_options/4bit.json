@@ -1,0 +1,34 @@
+[
+    {
+        "name": "NVP4_GPT_AWQ_LV",
+        "recipe":
+        {
+            "AWQModifier":
+            {
+                "arguments":
+                {
+                    "duo_scaling": "both"
+                }
+            },
+            "GPTQModifier":
+            {
+                "targets": "Linear",
+                "scheme": "NVFP4",
+                "ignore":
+                [
+                    "re:.*lm_head",
+                    "re:.*merger.*"
+                ]
+            }
+        },
+        "sequential_targets": 
+        [
+            "Qwen3VLVisionBlock",
+            "Qwen3VLTextDecoderLayer"
+        ],
+        "calibration_datasets":
+        [
+            "mmmu_pro"
+        ]
+    }
+]
