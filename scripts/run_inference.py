@@ -4,6 +4,7 @@ Run inference on prepared requests.
 
 For GPT models: Runs async inference and saves responses.
 For Gemini/Claude: Submits batch job to Vertex AI and saves job info.
+TODO: need to add support for Qwen local models
 
 Usage:
     python run_inference.py --name my_experiment

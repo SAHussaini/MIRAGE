@@ -5,7 +5,8 @@ import json
 from pathlib import Path
 from typing import Dict, List, Optional, Union
 import pandas as pd
-
+from datasets import DatasetDict
+from mirage.datasets import load_dataset
 from mirage.config import DATA_DIR
 from .base import BaseDataset, DataItem, DatasetRegistry
 
@@ -92,3 +93,16 @@ class DatasetLoader:
 
     def clear_cache(self) -> None:
         self._cache.clear()
+
+    def load_datasets_hf(self, dataset_names: List[str]) -> DatasetDict:
+        dataset_parquets = []
+        
+        for dataset_name in dataset_names:
+            dataset_path = self.data_dir / f"{dataset_name}.parquet"
+            dataset_parquets.append(
+                {
+                    dataset_name: dataset_path
+                }
+            )
+
+        return load_dataset("parquet", data_files=dataset_parquets)

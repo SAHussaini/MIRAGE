@@ -12,7 +12,7 @@ from typing import Any, Dict, Optional
 
 import pandas as pd
 
-from mirage.datasets.base import BaseDataset, DatasetRegistry
+from mirage.mirage_datasets.base import BaseDataset, DatasetRegistry
 from mirage.config import ORIGINAL_DATA_SOURCES
 
 
