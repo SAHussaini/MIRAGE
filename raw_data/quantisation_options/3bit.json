@@ -1,0 +1,24 @@
+[
+    {
+        "name": "W3A4_GPT_LVP",
+        "recipe":
+        {
+            "GPTQModifier":
+            {
+                "targets": "Linear",
+                "scheme": "W3A4",
+                "ignore":
+                [
+                    "re:.*lm_head"
+                ]
+            }
+        },
+        "sequential_targets": 
+        [
+            "Qwen3VLVisionBlock",
+            "Qwen3VLVisionPatchMerger",
+            "Qwen3VLTextDecoderLayer"
+        ],
+        "calibration_dataset": "mmmu_pro"
+    }
+]

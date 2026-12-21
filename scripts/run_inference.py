@@ -25,6 +25,7 @@ from typing import Any, Dict, List, Optional
 from mirage.config import (
     BATCH_REQUESTS_DIR,
     BATCH_RESPONSES_DIR,
+    LOCAL_MODELS_DIR,
     GCP_PROJECT_ID,
     GCS_BUCKET,
     MODELS,
@@ -205,6 +206,7 @@ async def run_async_inference(
     model_cls = ModelRegistry.get(model_type)
     
     kwargs = {}
+
     if "deployment" in model_config:
         kwargs["model_name"] = model_config["deployment"]
     elif "model" in model_config:
@@ -216,8 +218,12 @@ async def run_async_inference(
     if model_params:
         kwargs.update(model_params)
         print(f"  Model params: {model_params}")
-    
-    model = model_cls(**kwargs)
+
+    if "local" in model_type:
+        model_path = f"{LOCAL_MODELS_DIR}/{model_config['path']}"
+        model = model_cls(model_name, model_path, **kwargs)
+    else:
+        model = model_cls(model_name, **kwargs)
     
     output_path = BATCH_RESPONSES_DIR / f"{name}_responses.jsonl"
     BATCH_RESPONSES_DIR.mkdir(parents=True, exist_ok=True)

@@ -28,4 +28,6 @@ transformers
 llmcompressor
 compressed-tensors
 datasets
-qwen-vl-util
+qwen-vl-utils
+torchvision
+flash-attn

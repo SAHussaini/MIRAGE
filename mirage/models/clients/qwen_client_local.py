@@ -9,7 +9,7 @@ import base64
 from typing import List
 from qwen_vl_utils import process_vision_info
 
-MAX_SEQUENCE_LENGTH=2048
+MAX_SEQUENCE_LENGTH=4096
 
 @ModelRegistry.register("qwen_local")
 class QwenClientLocal(BaseModel):
@@ -30,11 +30,11 @@ class QwenClientLocal(BaseModel):
 
         processor = AutoProcessor.from_pretrained(model_path)
 
-        super().__init__(model_name, model=model, tokeniser=processor, **generation_kwargs)
+        super().__init__(model_name=model_name, model=model, processor=processor, **generation_kwargs)
 
     async def generate(self, messages: List[Message]) -> ModelResponse:
         try:
-            inputs = self.preprocess_messages(messages)
+            inputs = self.preprocess_messages(messages, True)
 
             inputs = inputs.to(self.model.device)
 
@@ -47,7 +47,7 @@ class QwenClientLocal(BaseModel):
                 out_ids[len(in_ids) :] for in_ids, out_ids in zip(inputs.input_ids, generated_ids)
             ]
 
-            output_text = self.tokeniser.batch_decode(
+            output_text = self.processor.batch_decode(
                 generate_ids_trimmed, skip_special_tokens=True, clean_up_tokenization_spaces=False
             )
 
@@ -62,17 +62,14 @@ class QwenClientLocal(BaseModel):
                 skipped=True
             )
 
-    def preprocess_messages(self, messages: List[Message]):
-        return [self.preprocess_message(message) for message in messages]
+    def preprocess_data_samples(self, data_samples: List[dict], is_inference: bool = False):
+        return [self.preprocess_data_sample(data_sample, is_inference) for data_sample in data_samples]
 
-    def preprocess_data_samples(self, data_samples: List[dict]):
-        return [self.preprocess_data_sample(data_sample) for data_sample in data_samples]
-
-    def preprocess_data_sample(self, data_sample: dict):
+    def preprocess_data_sample(self, data_sample: dict, is_inference: bool = None):
         try:
             content_body = []
 
-            for image in data_sample.images:
+            for image in data_sample["images"]:
                 encoded_image = base64.b64encode(image)
                 encoded_image_text = encoded_image.decode("utf-8")
                 base64_image = f"data:image;base64,{encoded_image_text}"
@@ -83,62 +80,98 @@ class QwenClientLocal(BaseModel):
                 })
 
             # TODO: test how placing the text before the image affects mirage behaviour /edge case.
-            if data_sample.content:
+            if data_sample["question"]:
+                sample_text = f"{data_sample['question']}. {data_sample['options']}"
                 content_body.append({
                     "type": "text",
-                    "text": data_sample.content
+                    "text": sample_text
                 })
 
-            formatted_data_sample = { "role": "user", "content": content_body }
+            formatted_data_sample = [{ "role": "user", "content": content_body }]
 
-            templated_data_sample =  self.tokeniser.apply_chat_template(
-                [formatted_data_sample],
-                tokenize=True,
-                padding=False,
-                truncation=True,
-                max_length=MAX_SEQUENCE_LENGTH,
+            templated_data_sample =  self.processor.apply_chat_template(
+                formatted_data_sample,
+                tokenize=False,
                 add_generation_prompt=True,
-                return_dict=True,
-                return_tensors="pt"
             )
 
-            image_inputs, video_inputs = process_vision_info(templated_data_sample)
+            image_inputs, video_inputs = process_vision_info(formatted_data_sample)
 
-            return self.tokeniser(
+            if is_inference:
+                return self.processor(
+                    text=[templated_data_sample],
+                    images=image_inputs,
+                    padding=False,
+                    max_length=MAX_SEQUENCE_LENGTH,
+                    truncation=True,
+                    return_tensors="pt"
+                )
+
+            processed_data_sample = self.processor(
                 text=[templated_data_sample],
                 images=image_inputs,
                 padding=False,
                 max_length=MAX_SEQUENCE_LENGTH,
                 truncation=True
             )
-        except Exception as e:
-            print("warning: qwen_client_local.preprocess_data_sample failed. returning empty dict.\n" + str(e))
-            return {}
 
-    def preprocess_message(self, message: Message):
+            return {
+                **processed_data_sample,
+                "preprocess_ok": True
+            }
+        except Exception as e:
+            print(f"warning: qwen_client_local.preprocess_data_sample failed for sample ID '{data_sample['unique_id']}'\n" + str(e))
+            return { 
+                "input_ids": None,
+                "attention_mask": None,
+                "pixel_values": None,
+                "image_grid_thw": None,
+                "mm_token_type_ids": None,
+                "preprocess_ok": False 
+            }
+
+    def preprocess_messages(self, messages: List[Message], is_inference: bool = False):
             try:
-                formatted_message = message.to_qwen_format()
+                formatted_messages = [message.to_qwen_format() for message in messages]
     
-                templated_data_sample =  self.tokeniser.apply_chat_template(
-                    [formatted_message],
-                    tokenize=True,
-                    padding=False,
-                    truncation=True,
-                    max_length=MAX_SEQUENCE_LENGTH,
+                templated_messages =  self.processor.apply_chat_template(
+                    formatted_messages,
+                    tokenize=False,
                     add_generation_prompt=True,
-                    return_dict=True,
-                    return_tensors="pt"
                 )
     
-                image_inputs, video_inputs = process_vision_info(templated_data_sample)
+                image_inputs, video_inputs = process_vision_info(formatted_messages)
+
+                if is_inference:
+                    return self.processor(
+                        text=templated_messages,
+                        images=image_inputs,
+                        padding=False,
+                        max_length=MAX_SEQUENCE_LENGTH,
+                        truncation=True,
+                        return_tensors="pt"
+                    )
     
-                return self.tokeniser(
-                    text=[templated_data_sample],
+                processed_messages = self.processor(
+                    text=templated_messages,
                     images=image_inputs,
                     padding=False,
                     max_length=MAX_SEQUENCE_LENGTH,
-                    truncation=True
+                    truncation=True,
+                    return_tensors="pt"
                 )
+
+                return {
+                    **processed_messages,
+                    "preprocess_ok": True
+                }
             except Exception as e:
-                print("warning: qwen_client_local.preprocess_message failed. returning empty dict.\n" + str(e))
-                return {}
+                print("warning: qwen_client_local.preprocess_message failed.\n" + str(e))
+                return { 
+                    "input_ids": None,
+                    "attention_mask": None,
+                    "pixel_values": None,
+                    "image_grid_thw": None,
+                    "mm_token_type_ids": None,
+                    "preprocess_ok": False 
+                }

@@ -121,7 +121,7 @@ class Message:
                     
                     content_body.append({
                         "type": "image",
-                        "image": image
+                        "image": base64_image
                     })
 
             # TODO: test how placing the text before the image affects mirage behaviour /edge case.
@@ -150,10 +150,11 @@ class BaseModel(ABC):
 
     MODEL_TYPE: str = ""
 
-    def __init__(self, model=None, tokeniser=None, **generation_kwargs):
-        self.generation_kwargs = generation_kwargs
+    def __init__(self, model_name: str, model: Any = None, processor: Any = None, **generation_kwargs):
+        self.model_name = model_name
         self.model = model
-        self.tokeniser = tokeniser
+        self.processor = processor
+        self.generation_kwargs = generation_kwargs
 
     @property
     def name(self) -> str:

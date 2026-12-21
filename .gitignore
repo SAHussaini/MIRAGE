@@ -24,6 +24,9 @@ env/
 data/*/
 !data/phantom_0/
 *.parquet
+*.jpeg
+*.png
+*.jpg
 
 # Results (generated at runtime)
 results/
