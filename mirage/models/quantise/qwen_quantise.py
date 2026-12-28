@@ -3,14 +3,14 @@ This class can be used to quantise HF or local models and save them to a local d
 The LLM Compressor API is used for quantisation.
 """
 from llmcompressor import oneshot
-from llmcompressor.modifiers.transform.awq import AWQModifier
-from llmcompressor.modifiers.gptq import GPTQModifier
+from llmcompressor.modifiers.awq import AWQModifier
+from llmcompressor.modifiers.quantization.gptq import GPTQModifier
 from compressed_tensors.offload import dispatch_model
 from transformers import Qwen3VLForConditionalGeneration, AutoProcessor
 import os, re
 from mirage.models.base import ModelRegistry, Message
 from typing import List
-from mirage.config import QUANTISED_MODELS_DIR, SAMPLE_DATA_DIR
+from mirage.config import LOCAL_MODELS_DIR, SAMPLE_DATA_DIR
 from mirage.models.clients.qwen_client_local import QwenClientLocal, MAX_SEQUENCE_LENGTH
 from enum import Enum
 from datasets import Dataset
@@ -106,6 +106,6 @@ async def quantise(model_instance: QwenClientLocal, quantisation_config: dict, c
     print("--- GENERATION END ---")
 
     save_dir = model_name + "_" + quantisation_config['name'].upper()
-    model.save_pretrained(QUANTISED_MODELS_DIR / save_dir)
-    processor.save_pretrained(QUANTISED_MODELS_DIR / save_dir)
+    model.save_pretrained(LOCAL_MODELS_DIR / save_dir)
+    processor.save_pretrained(LOCAL_MODELS_DIR / save_dir)
     

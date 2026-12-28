@@ -221,9 +221,9 @@ async def run_async_inference(
 
     if "local" in model_type:
         model_path = f"{LOCAL_MODELS_DIR}/{model_config['path']}"
-        model = model_cls(model_name, model_path, **kwargs)
+        model = model_cls(model_path=model_path, **kwargs)
     else:
-        model = model_cls(model_name, **kwargs)
+        model = model_cls(**kwargs)
     
     output_path = BATCH_RESPONSES_DIR / f"{name}_responses.jsonl"
     BATCH_RESPONSES_DIR.mkdir(parents=True, exist_ok=True)

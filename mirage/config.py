@@ -17,8 +17,7 @@ SAMPLE_DATA_DIR = DATA_DIR / "sample_data"
 RESULTS_DIR = ROOT_DIR / "results"
 BATCH_REQUESTS_DIR = ROOT_DIR / "batch_requests"
 BATCH_RESPONSES_DIR = ROOT_DIR / "batch_responses"
-LOCAL_MODELS_DIR = ROOT_DIR / "models" / "local"
-QUANTISED_MODELS_DIR = ROOT_DIR / "models" / "quantised_ext" / "quants"
+LOCAL_MODELS_DIR = ROOT_DIR / "mirage" / "models" / "local"
 
 # Create directories if they don't exist
 for dir_path in [DATA_DIR, RESULTS_DIR, BATCH_REQUESTS_DIR, BATCH_RESPONSES_DIR]:
@@ -163,7 +162,7 @@ MODELS = {
     "qwen-3-vl-8b-instruct": {
         "type": "qwen_local",
         "model": "Qwen/Qwen3-VL-8B-Instruct",
-        "path": "Qwen3-VL-8B-Instruct\\original"
+        "path": "Qwen3-VL-8B-Instruct\\original",
         "supports_batch": True
     }
 }
