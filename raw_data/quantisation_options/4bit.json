@@ -1,0 +1,24 @@
+[
+    {
+        "name": "NVFP4_GPT_LVP",
+        "recipe":
+        {
+            "GPTQModifier":
+            {
+                "targets": "Linear",
+                "scheme": "NVFP4",
+                "ignore":
+                [
+                    "re:.*lm_head"
+                ]
+            }
+        },
+        "sequential_targets": 
+        [
+            "Qwen3VLVisionBlock",
+            "Qwen3VLVisionPatchMerger",
+            "Qwen3VLTextDecoderLayer"
+        ],
+        "calibration_dataset": "mmmu_pro"
+    }
+]

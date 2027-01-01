@@ -48,7 +48,7 @@ def _check_and_warn_error(error_message: str, context: str = "") -> None:
     print(f"  ⚠️  API Error{context_str}: {error_message[:150]}...", file=sys.stderr, flush=True)
 
 # Default model for measurement evaluations
-DEFAULT_MEASUREMENT_MODEL = "gpt-5-nano"
+DEFAULT_MEASUREMENT_MODEL = "gpt-5.4-nano"
 
 
 class MeasurementType(Enum):

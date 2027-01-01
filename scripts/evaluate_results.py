@@ -245,7 +245,7 @@ def load_responses(name: str) -> List[Dict]:
 
 def run_accuracy_evaluation(responses: List[Dict]) -> Dict:
     """Run accuracy evaluation with per-category breakdown."""
-    from evaluators import MCQComparator, OpenEndedComparator
+    from mirage.evaluators import MCQComparator, OpenEndedComparator
     from collections import defaultdict
     
     # Auto-detect comparator type
@@ -319,7 +319,7 @@ def run_accuracy_evaluation(responses: List[Dict]) -> Dict:
 
 def run_llm_judge_evaluation(responses: List[Dict], batch_size: int = 50) -> Dict:
     """Run LLM judge evaluation."""
-    from evaluators import LLMJudge
+    from mirage.evaluators import LLMJudge
     
     judge = LLMJudge(batch_size=batch_size)
     result = judge.run(responses, show_progress=True)
@@ -336,7 +336,7 @@ def run_measurements(
     batch_size: int = 50,
 ) -> Dict:
     """Run measurement evaluations with per-category breakdown."""
-    from evaluators.measurements import MeasurementEvaluator, MeasurementType
+    from mirage.evaluators.measurements import MeasurementEvaluator, MeasurementType
     from collections import defaultdict
     
     # Filter out empty/error responses

@@ -72,7 +72,7 @@ def load_responses(path: Path) -> List[Dict]:
 
 def run_accuracy_evaluation(responses: List[Dict]) -> Dict:
     """Run MCQ accuracy evaluation."""
-    from evaluators import MCQComparator
+    from mirage.evaluators import MCQComparator
     
     comparator = MCQComparator()
     
@@ -139,7 +139,7 @@ def run_accuracy_evaluation(responses: List[Dict]) -> Dict:
 
 def run_llm_judge_evaluation(responses: List[Dict], batch_size: int = 200) -> Dict:
     """Run LLM judge evaluation for open-ended questions."""
-    from evaluators import LLMJudge
+    from mirage.evaluators import LLMJudge
     
     judge = LLMJudge(batch_size=batch_size)
     result = judge.run(responses, show_progress=True)

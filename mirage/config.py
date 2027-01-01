@@ -12,10 +12,13 @@ from pathlib import Path
 # =============================================================================
 
 ROOT_DIR = Path(__file__).parent.parent
+SCRATCH_DIR = Path.home() / "Scratch"
 DATA_DIR = ROOT_DIR / "data"
-RESULTS_DIR = ROOT_DIR / "results"
-BATCH_REQUESTS_DIR = ROOT_DIR / "batch_requests"
-BATCH_RESPONSES_DIR = ROOT_DIR / "batch_responses"
+SAMPLE_DATA_DIR = DATA_DIR / "sample_data"
+RESULTS_DIR = SCRATCH_DIR / "results"
+BATCH_REQUESTS_DIR = SCRATCH_DIR / "batch_requests"
+BATCH_RESPONSES_DIR = SCRATCH_DIR / "batch_responses"
+LOCAL_MODELS_DIR = ROOT_DIR / "mirage" / "models" / "local"
 
 # Create directories if they don't exist
 for dir_path in [DATA_DIR, RESULTS_DIR, BATCH_REQUESTS_DIR, BATCH_RESPONSES_DIR]:
@@ -155,6 +158,35 @@ MODELS = {
         "model": "claude-sonnet-4-5@20251101",
         "supports_batch": True,
     },
+
+    # Qwen VL local models via HF
+    "qwen-3-vl-8b-instruct": {
+        "type": "qwen_local",
+        "model": "Qwen/Qwen3-VL-8B-Instruct",
+        "path": "Qwen3-VL-8B-Instruct/original",
+        "supports_batch": True
+    },
+
+    "qwen-3-vl-8b-instruct-8bit": {
+        "type": "qwen_local",
+        "model": "Qwen/Qwen3-VL-8B-Instruct-8BIT",
+        "path": "Qwen3-VL-8B-Instruct/Qwen3-VL-8B-Instruct_FP8_DYNAMIC_GPT_LVP",
+        "supports_batch": True
+    },
+
+    "qwen-3-vl-8b-instruct-4bit": {
+        "type": "qwen_local",
+        "model": "Qwen/Qwen3-VL-8B-Instruct-4BIT",
+        "path": "Qwen3-VL-8B-Instruct/Qwen3-VL-8B-Instruct_NVFP4_GPT_LVP",
+        "supports_batch": True
+    },
+
+    "qwen-3-vl-8b-instruct-3bit": {
+        "type": "qwen_local",
+        "model": "Qwen/Qwen3-VL-8B-Instruct-3BIT",
+        "path": "Qwen3-VL-8B-Instruct/Qwen3-VL-8B-Instruct_W3A4_GPT_LVP",
+        "supports_batch": True
+    }
 }
 
 # =============================================================================
