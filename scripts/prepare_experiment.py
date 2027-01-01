@@ -83,6 +83,8 @@ def get_model_type(model_name: str) -> str:
         return "anthropic_vertex"
     elif "gpt" in name_lower:
         return "azure_openai"
+    elif "qwen" in name_lower:
+        return "qwen_local"
     return "azure_openai"
 
 
@@ -302,7 +304,7 @@ def prepare_requests(
                 all_images.extend(msg.images)
         
         # Serialize messages
-        # For GPT models: embed images as base64 so run_inference can use them
+        # For GPT models and Qwen local: embed images as base64 so run_inference can use them
         # For Vertex models: images go in vertex_request, just store metadata here
         serialized_messages = []
         for msg in messages:
@@ -313,7 +315,7 @@ def prepare_requests(
                     msg_dict["has_images"] = True
                     msg_dict["image_count"] = len(msg.images)
                 else:
-                    # For GPT/Azure, embed images as base64
+                    # For GPT/Azure/Qwen local, embed images as base64
                     msg_dict["images_base64"] = [
                         {
                             "data": base64.b64encode(img).decode("utf-8"),

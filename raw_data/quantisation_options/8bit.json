@@ -1,0 +1,24 @@
+[
+    {
+        "name": "FP8_DYNAMIC_GPT_LVP",
+        "recipe":
+        {
+            "GPTQModifier":
+            {
+                "targets": "Linear",
+                "scheme": "FP8_DYNAMIC",
+                "ignore":
+                [
+                    "re:.*lm_head"
+                ]
+            }
+        },
+        "sequential_targets": 
+        [
+            "Qwen3VLVisionBlock",
+            "Qwen3VLVisionPatchMerger",
+            "Qwen3VLTextDecoderLayer"
+        ],
+        "calibration_dataset": "mmmu_pro"
+    }
+]

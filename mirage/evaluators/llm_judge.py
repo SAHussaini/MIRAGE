@@ -47,7 +47,7 @@ def _check_and_warn_error(error_message: str, context: str = "") -> None:
     print(f"  ⚠️  API Error{context_str}: {error_message[:150]}...", file=sys.stderr, flush=True)
 
 # Default model for LLM judge evaluations
-DEFAULT_JUDGE_MODEL = "gpt-5-mini"
+DEFAULT_JUDGE_MODEL = "gpt-5.4-nano"
 
 
 # Default prompt template with structured output

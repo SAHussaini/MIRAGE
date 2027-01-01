@@ -15,5 +15,12 @@ setup(
         "google-genai>=1.0",
         "anthropic>=0.34",
         "numpy>=1.24",
+        "torch",
+        "transformers",
+        "llmcompressor",
+        "compressed-tensors",
+        "datasets",
+        "qwen-vl-utils",
+        "torchvision"
     ],
 )
