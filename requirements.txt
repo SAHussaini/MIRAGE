@@ -30,4 +30,3 @@ compressed-tensors
 datasets
 qwen-vl-utils
 torchvision
-flash-attn

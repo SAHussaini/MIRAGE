@@ -30,6 +30,7 @@ sys.path.insert(0, str(PROJECT_ROOT))
 import pandas as pd
 
 from mirage.config import DATA_DIR
+from mirage.evaluators import MCQComparator, OpenEndedComparator
 
 EXP_DIR = Path(__file__).parent
 RESULTS_DIR = EXP_DIR / "results"
@@ -37,6 +38,8 @@ RESULTS_DIR.mkdir(parents=True, exist_ok=True)
 
 DATASETS = ["microvqa", "medxpertqa_mm", "mmmu_pro"]
 
+# workaround for now; TODO: make this script determine the comparator to use like how evaluate_results.py does
+comparator = MCQComparator()
 
 def get_correct_ids_from_gpt_json(json_path: Path) -> Set[str]:
     """Extract question_ids that GPT answered correctly (from wrong_answers list)."""
@@ -81,7 +84,7 @@ def get_correct_ids_from_jsonl(jsonl_path: Path) -> Set[str]:
     return correct_ids
 
 
-def get_wrong_ids_from_jsonl(jsonl_path: Path) -> Set[str]:
+def get_wrong_ids_from_jsonl(jsonl_path: Path, comparator: MCQComparator | OpenEndedComparator = comparator) -> Set[str]:
     """Extract question_ids where model's predicted answer != ground_truth."""
     wrong_ids = set()
     with open(jsonl_path, "r") as f:
@@ -93,8 +96,13 @@ def get_wrong_ids_from_jsonl(jsonl_path: Path) -> Set[str]:
             ground_truth = item["ground_truth"].strip().upper()
             response = item.get("response", "") or ""
 
-            matches = re.findall(r"\[\[([A-Z])\]\]", response)
-            predicted = matches[-1].upper() if matches else None
+            if comparator:
+                comp = comparator.compare(response, ground_truth)
+                predicted = comp.normalized_predicted
+                ground_truth = comp.normalized_ground_truth
+            else:
+                matches = re.findall(r"\[\[([A-Z])\]\]", response)
+                predicted = matches[-1].upper() if matches else None
 
             if predicted != ground_truth:
                 wrong_ids.add(item["question_id"])
@@ -104,7 +112,7 @@ def get_wrong_ids_from_jsonl(jsonl_path: Path) -> Set[str]:
 def run_bclean_intersection(
     dataset_key: str,
     result_files: List[Dict],
-    output_dir: Path,
+    output_dir: Path
 ) -> Dict:
     """
     Run B-Clean on a dataset using intersection of wrong answers.

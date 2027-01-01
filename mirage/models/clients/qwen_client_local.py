@@ -8,6 +8,7 @@ import torch
 import base64
 from typing import List
 from qwen_vl_utils import process_vision_info
+import traceback
 
 MAX_SEQUENCE_LENGTH=4096
 
@@ -144,7 +145,8 @@ class QwenClientLocal(BaseModel):
         model = Qwen3VLForConditionalGeneration.from_pretrained(
             model_path,
             dtype=torch.bfloat16,
-            device_map="auto"
+            device_map="cuda",
+            attn_implementation="kernels-community/flash-attn2"
         )
         print(f"[DEBUG] QwenClientLocal.__init__: model_loaded={type(model).__name__}, dtype={model.dtype}, device_map={model.hf_device_map if hasattr(model, 'hf_device_map') else 'n/a'}")
 
@@ -152,6 +154,17 @@ class QwenClientLocal(BaseModel):
         print(f"[DEBUG] QwenClientLocal.__init__: processor_loaded={type(processor).__name__}")
 
         super().__init__(model_name=model_name, model=model, processor=processor, **generation_kwargs)
+
+        # run a text-only message to ensure the model's decompression hook fires; for some reason, it wasnt firing for the vision tower when you pass an image response
+        try:
+            sample_message = [ "Hi" ]
+
+            dummy_message = processor(text=sample_message, return_tensors="pt").to(model.device)
+
+            with torch.no_grad():
+                model(**dummy_message)
+        except Exception as e:
+            print(f"WARNING: The dummy text-only message wasn't processed correctly:\n{str(e)}\n{traceback.print_exec()}")
 
     async def generate(self, messages: List[Message]) -> ModelResponse:
         print(f"[DEBUG] QwenClientLocal.generate: message_count={len(messages)}")
@@ -167,17 +180,24 @@ class QwenClientLocal(BaseModel):
                 **self.generation_kwargs
             )
             print(f"[DEBUG] QwenClientLocal.generate: generated_ids_shape={generated_ids.shape}")
+            generate_ids_trimmed = generated_ids[:, inputs.input_ids.shape[1]:]
 
-            generate_ids_trimmed = [
-                out_ids[len(in_ids) :] for in_ids, out_ids in zip(inputs.input_ids, generated_ids)
-            ]
+            # # check if truncated
+            eos = self.model.generation_config.eos_token_id
+            eos = [eos] if isinstance(eos, int) else eos
+            eos = torch.tensor(eos, device=generate_ids_trimmed.device)
 
+            is_truncated = ~torch.isin(generate_ids_trimmed, eos).any(dim=1)
+
+            if is_truncated.any():
+                raise RuntimeError(f"{is_truncated.sum().item()} reponses were truncated")
+            
             output_text = self.processor.batch_decode(
                 generate_ids_trimmed, skip_special_tokens=True, clean_up_tokenization_spaces=False
             )
 
             return ModelResponse(
-                content=" ".join(output_text),
+                content=output_text[0],
                 raw_response=generated_ids
             )
         except Exception as e:

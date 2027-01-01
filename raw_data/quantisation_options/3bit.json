@@ -5,8 +5,55 @@
         {
             "GPTQModifier":
             {
-                "targets": "Linear",
-                "scheme": "W3A4",
+                "config_groups": 
+                {
+                    "w3a4_default":
+                    {
+                        "targets": 
+                        [
+                            "Linear"
+                        ],
+                        "weights": 
+                        {
+                            "num_bits": 3,
+                            "type": "int",
+                            "symmetric": true,
+                            "strategy": "group",
+                            "group_size": 128
+                        },
+                        "input_activations":
+                        {
+                            "num_bits": 4,
+                            "type": "int",
+                            "symmetric": true,
+                            "strategy": "token",
+                            "dynamic": true
+                        }
+                    },
+                    "w3a4_visual_fc2":
+                    {
+                        "targets": 
+                        [
+                            "re:.*visual\\.blocks\\.\\d+\\.mlp\\.linear_fc2$"
+                        ],
+                        "weights":
+                        {
+                            "num_bits": 3,
+                            "type": "int",
+                            "symmetric": true,
+                            "strategy": "group",
+                            "group_size": 16
+                        },
+                        "input_activations":
+                        {
+                            "num_bits": 4,
+                            "type": "int",
+                            "symmetric": true,
+                            "strategy": "token",
+                            "dynamic": true
+                        }
+                    }
+                },
                 "ignore":
                 [
                     "re:.*lm_head"

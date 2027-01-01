@@ -11,7 +11,7 @@ from transformers import Qwen3VLForConditionalGeneration, AutoProcessor
 import os, re
 from mirage.models.base import ModelRegistry, Message
 from typing import List
-from mirage.config import LOCAL_MODELS_DIR, SAMPLE_DATA_DIR
+from mirage.config import LOCAL_MODELS_DIR, SAMPLE_DATA_DIR, SCRATCH_DIR
 from mirage.models.clients.qwen_client_local import *
 from enum import Enum
 from datasets import Dataset
@@ -144,9 +144,9 @@ async def quantise(model_path: str, quantisation_config: dict, calibration_datas
         # print("--- GENERATION END ---")
 
         save_dir = model_name + "_" + quantisation_config['name'].upper()
-        print(f"[DEBUG] qwen_quantise.quantise: save_dir={LOCAL_MODELS_DIR / save_dir}")
-        model.save_pretrained(LOCAL_MODELS_DIR / save_dir, save_compressed=True)
-        processor.save_pretrained(LOCAL_MODELS_DIR / save_dir)
+        print(f"[DEBUG] qwen_quantise.quantise: save_dir={SCRATCH_DIR / save_dir}")
+        model.save_pretrained(SCRATCH_DIR / save_dir, save_compressed=True)
+        processor.save_pretrained(SCRATCH_DIR / save_dir)
         print("[DEBUG] qwen_quantise.quantise: save complete")
     except Exception as e:
         print("qwen_quantise.py exception: \n" + str(e))

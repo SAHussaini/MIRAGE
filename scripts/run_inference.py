@@ -262,6 +262,7 @@ async def run_async_inference(
                         "unique_id": req.get("unique_id"),
                         "question_id": req.get("question_id"),
                         "question": req.get("question"),
+                        "options": req.get("options", ""),
                         "category": req.get("category", ""),
                         "ground_truth": req.get("ground_truth"),
                         "request": {
@@ -277,6 +278,7 @@ async def run_async_inference(
                         "unique_id": req.get("unique_id"),
                         "question_id": req.get("question_id"),
                         "question": req.get("question"),
+                        "options": req.get("options", ""),
                         "category": req.get("category", ""),
                         "ground_truth": req.get("ground_truth"),
                         "request": {
